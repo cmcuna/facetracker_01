@@ -134,6 +134,13 @@ The RIGOL scope (`MSO5204_Oscope`) can check the servo pulses on GP20/GP21: 50 H
 
 ## Ideas for later
 
+- **Battery configuration (follow-up, only after everything works on the bench adapter):** swap the Arkare 5 V 3 A
+  adapter for a **4×AA NiMH pack** (HIVEVOLT 2800 mAh cells + charger, VWEICYY 4×AA holder with leads; ordered
+  2026-12-13). 4 × 1.2 V = **4.8 V**, ideal for MG90S, ~7–10 h of tracking. Red lead → +5 V rail, black → GND rail;
+  the holder has no switch. **Never connect the battery pack and the adapter to the rails at the same time.** The Pi 5
+  would still need its own supply (a USB-C PD power bank, 5 V ≥ 3 A, for a fully portable build).
+- Not needed: a PCA9685 servo driver board (the Pico already makes the servo pulses). Only if many servos are added later.
+
 - Return to centre slowly after no face for a few seconds.
 - Track a chosen person when several are in view; show a live preview window with the face marked.
 - Audio on the Pi (the user mentioned vision **and audio**), e.g. turn toward a voice, or reuse the INMP441 / speaker work.
