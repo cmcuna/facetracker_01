@@ -43,6 +43,27 @@ and whether it's the same Pico as the mic project or a second one.
    program compiles (RAM 1.9%, flash 1.3%); the Python scripts pass a syntax check but are **untested on the Pi**.
    Added `pico_servo` as its own folder in the VS Code workspace (for the PlatformIO buttons). Pushed to GitHub.
 
+## Parts checklist (2026-12-13)
+
+**Have:** Pi 5 (set up), AI Camera, pan/tilt bracket + 2× MG90S, Pico 2. **Ordered:** Arkare 5 V 3 A adapter (with
+DC-jack screw terminal), AA NiMH cells + charger, 4×AA holders (battery follow-up).
+
+**Still needed / check you have:**
+| Part | Why | Must? |
+|---|---|---|
+| Longer camera ribbon (Pi 5 end = small 22-pin; ~300–500 mm) | the camera moves on the bracket; the short stock cable would tug | yes |
+| Micro-USB **data** cable (USB-A → micro-USB) | Pico 2 → Pi 5 (charge-only cables don't carry data) | yes |
+| Breadboard with power rails | splits 5 V / GND to both servos | yes |
+| Male–male jumper wires | servo plugs → breadboard and Pico | yes |
+| Pico 2 **with headers** (a second one) | so the mic project's Pico doesn't need re-flashing; headers to plug into the breadboard | recommended |
+| Capacitor 470–1000 µF, ≥ 10 V | across the +5 V and GND rails, smooths servo bursts | recommended |
+| M2 screws/standoffs (or zip ties) | mount the AI Camera on the tilt bracket | recommended |
+| Heavy base or clamp for the bracket | stops it tipping when the servos move | recommended |
+| Multimeter | check +5 V and polarity before plugging servos in | if not owned |
+| Official Pi 5 27 W USB-C supply | the Pi's own power (probably already in use) | if not owned |
+| Pi 5 Active Cooler | long runs; the AI Camera does the heavy work, so optional | optional |
+| Servo extension leads | only if the servo cables don't reach | optional |
+
 ## How the parts split the work
 
 ```
