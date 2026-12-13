@@ -25,9 +25,9 @@ A pan/tilt face tracker:
 
 **Hardware the user has (2026-12-12):** Pi 5 (set up, on the network), Raspberry Pi AI Camera, servos + pan/tilt
 bracket, and a Pico 2. **Bracket: "Pan-Tilt Servo Bracket Kit for SG90 & MG90S Micro Servos" (×1), with two micro
-servos (SG90 and/or MG90S, same size and wiring; MG90S has metal gears and pulls more current).** The Pico's
+servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V, can pull ~0.7 A each when stalled. The Pico's
 `PULSE_MIN_US = 500` / `PULSE_MAX_US = 2400` suit both; if a servo buzzes at the ends, narrow them (e.g. 600–2300).
-Still to confirm: which of the two servo models is on each axis, the 5 V servo supply,
+Still to confirm: the 5 V servo supply (needs **≥ 2 A** for two MG90S),
 and whether it's the same Pico as the mic project or a second one.
 
 ## Progress log
@@ -84,7 +84,7 @@ lower `GAIN`; if it's slow, raise it.
 |---|---|
 | Pan signal (orange/yellow) | Pico **GP20, physical pin 26** |
 | Tilt signal (orange/yellow) | Pico **GP21, physical pin 27** |
-| Both red (+) | **separate 5 V supply +** (e.g. 5 V 2 A adapter or 4×AA) |
+| Both red (+) | **separate 5 V supply +** (5 V **≥ 2 A** adapter, or 4×AA; two MG90S can pull ~1.5 A together) |
 | Both brown/black (−) | **5 V supply −** and a **Pico GND** (shared ground is required) |
 
 **Don't power the servos from the Pico's 3V3 or the Pi's 5 V pin:** a moving or stalled servo can pull ~0.5–1 A, which
