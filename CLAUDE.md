@@ -83,6 +83,9 @@ lower `GAIN`; if it's slow, raise it.
 
 ## Wiring
 
+**Picture:** `docs/wiring_diagram.svg` (opens in a browser or VS Code). Pico GND used in it: **pin 28** (next to GP21).
+Servo power in the diagram: the **Arkare 5 V 3 A** barrel adapter + its DC-jack screw terminal (user is ordering it).
+
 **Pico 2 ↔ servos:** pins chosen to avoid the mic (GP10–12) and amp (GP13–18) pins from `pico2-test`.
 
 | Servo wire | Connects to |
