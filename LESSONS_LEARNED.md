@@ -26,6 +26,10 @@ Each entry: **what happened → why → what to do.**
 - **Pose model instead of a face model.** The AI Camera's stock models have no face-only detector; the pose model's
   nose, eye and ear points give a face position, and it runs on the camera's own chip.
 
+- **Servo power: 9 V battery ruled out, 5 V 1 A adapter for now (2026-12-12).** A 9 V battery is too high for MG90S
+  (4.8–6 V) and can't supply ~1.5 A bursts. The Apple 5 V 1 A adapter works for gentle testing; get 5 V ≥ 2 A for real use.
+  → Always check a supply's **voltage** (must match the part) **and current** (must cover the peak), not just one.
+
 ## Problems hit and fixes
 
 _(none yet: add entries as we test on the hardware)_

@@ -27,7 +27,12 @@ A pan/tilt face tracker:
 bracket, and a Pico 2. **Bracket: "Pan-Tilt Servo Bracket Kit for SG90 & MG90S Micro Servos" (×1), with two micro
 servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V, can pull ~0.7 A each when stalled. The Pico's
 `PULSE_MIN_US = 500` / `PULSE_MAX_US = 2400` suit both; if a servo buzzes at the ends, narrow them (e.g. 600–2300).
-Still to confirm: the 5 V servo supply (needs **≥ 2 A** for two MG90S),
+**Servo supply (2026-12-12):** Apple USB adapter **A1358, 5 V 1 A** (USB-A), via a USB-A breakout or a cut USB cable.
+OK for first tests but **marginal**: two MG90S can pull ~1.5 A when straining. If the servos twitch, stall or the
+Pico resets when they move, that's the adapter running out of current. Help: a 470–1000 µF capacitor across
+the servo + and −, lower `MAX_STEP` in `pico_servo`, keep the bracket free to move. Upgrade to 5 V ≥ 2 A later.
+The user's 9 V battery is **not** usable (too much voltage for MG90S, too little current).
+Still to confirm:
 and whether it's the same Pico as the mic project or a second one.
 
 ## Progress log
