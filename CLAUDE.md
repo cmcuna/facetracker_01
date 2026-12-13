@@ -24,7 +24,10 @@ A pan/tilt face tracker:
 - Later, possibly audio on the Pi (e.g. turn toward a voice), reusing ideas from `pico2-test`.
 
 **Hardware the user has (2026-12-12):** Pi 5 (set up, on the network), Raspberry Pi AI Camera, servos + pan/tilt
-bracket, and a Pico 2. Still to confirm: the servo model (sets `PULSE_MIN_US`/`PULSE_MAX_US`), the 5 V servo supply,
+bracket, and a Pico 2. **Bracket: "Pan-Tilt Servo Bracket Kit for SG90 & MG90S Micro Servos" (×1), with two micro
+servos (SG90 and/or MG90S, same size and wiring; MG90S has metal gears and pulls more current).** The Pico's
+`PULSE_MIN_US = 500` / `PULSE_MAX_US = 2400` suit both; if a servo buzzes at the ends, narrow them (e.g. 600–2300).
+Still to confirm: which of the two servo models is on each axis, the 5 V servo supply,
 and whether it's the same Pico as the mic project or a second one.
 
 ## Progress log
