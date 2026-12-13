@@ -1,0 +1,109 @@
+# Facetracker_01: Raspberry Pi 5 + AI Camera face tracking with pan/tilt servos
+
+Goal: the camera finds a face and two servos turn it so the face stays in the middle of the picture.
+
+## Current status (2026-12-12)
+
+**Written, not yet run on the hardware.** The Pico program compiles (PlatformIO, Mac). The Python scripts pass a
+syntax check on the Mac, but they need the Pi 5 + AI Camera to run, so they're **untested**. Expect small fixes on the
+first run, especially in `face_track.py`'s model output handling.
+**Next:** set up the Pi (below), then run the 4 steps in order.
+
+## How the parts split the work
+
+```
+AI Camera (IMX500 chip runs the pose model) ──ribbon──► Pi 5: face_track.py
+                                                     (face position → new pan/tilt angles)
+                                                          │ USB cable, text "92.5 80.0\n"
+                                                          ▼
+                                     Pico 2: pico_servo (smooth moves, 100 updates/s)
+                                                          │ servo pulses (GP20, GP21)
+                                                          ▼
+                                                pan servo + tilt servo (camera on top)
+```
+
+- **Pi 5 = brains:** vision (and later audio). It decides *where* to point.
+- **Pico 2 = muscles:** makes the servo pulses and moves toward each target at most 200°/s, so motion stays smooth
+  even when the Pi is busy or sends jumpy commands. User's choice: it scales well (the Pi can do more later).
+- **AI Camera:** its own chip runs the neural network, so the Pi's CPU stays free.
+
+**Face finding:** the stock IMX500 models have no face-only model, so `face_track.py` uses the **pose model**
+(HigherHRNet, COCO 17 keypoints) and averages the visible **nose, eyes and ears** (keypoints 0–4) of the most
+confident person.
+
+**Control:** error = face position − 0.5 (fraction of the frame). If it's outside the `DEADBAND` (3%), the angle changes
+by error × field of view × `GAIN` (0.25), e.g. face 20% right of centre → 0.2 × 66° × 0.25 = 3.3° per frame.
+
+## Files
+
+| File | Runs on | What it does | Saves to |
+|---|---|---|---|
+| `save_snapshot.py` | Pi 5 | **Step 1:** camera check, takes one photo | `Output/snapshots/snapshot_<date_time>.jpg` |
+| `servo_test.py` | Pi 5 (Pico plugged in) | **Step 2:** centres the servos, sweeps pan then tilt ±30°, asks the Pico for its angles | nothing |
+| `face_track.py` | Pi 5 | **Step 3** (`USE_SERVOS = False`): prints the face position. **Step 4** (`True`): tracks with the servos | nothing |
+| `pico_servo/` | Pico 2 | PlatformIO project (`src/main.cpp`). Reads `"<pan> <tilt>\n"` lines, `"?"` replies with current/target angles | – |
+
+Settings are at the top of each file. Scripts save relative to their own folder, so they can run from anywhere.
+In `face_track.py`, if the camera turns **away** from your face, flip `PAN_DIRECTION` / `TILT_DIRECTION`. If it wobbles,
+lower `GAIN`; if it's slow, raise it.
+
+## Wiring
+
+**Pico 2 ↔ servos:** pins chosen to avoid the mic (GP10–12) and amp (GP13–18) pins from `pico2-test`.
+
+| Servo wire | Connects to |
+|---|---|
+| Pan signal (orange/yellow) | Pico **GP20, physical pin 26** |
+| Tilt signal (orange/yellow) | Pico **GP21, physical pin 27** |
+| Both red (+) | **separate 5 V supply +** (e.g. 5 V 2 A adapter or 4×AA) |
+| Both brown/black (−) | **5 V supply −** and a **Pico GND** (shared ground is required) |
+
+**Don't power the servos from the Pico's 3V3 or the Pi's 5 V pin:** a moving or stalled servo can pull ~0.5–1 A, which
+resets the Pico or Pi. Hobby servos are rated 4.8–6 V.
+
+**Pico ↔ Pi 5:** USB cable into any Pi USB port. It shows up as `/dev/ttyACM0`. **AI Camera ↔ Pi 5:** the ribbon cable
+into a camera connector (CAM/DISP 0 or 1).
+
+## Workflow (user's choice: Mac + GitHub)
+
+1. Edit on the Mac in the VS Code workspace, then `git add -A`, `git commit -m "..."`, `git push`.
+2. On the Pi: `cd ~/Facetracker_01 && git pull`, then run the script.
+3. **Pico program:** build and upload from the Mac (PlatformIO, `pico_servo` folder), then move the Pico's USB cable to the Pi.
+   The Pico remembers its program.
+
+## Pi 5 setup (one time)
+
+```bash
+sudo apt update && sudo apt full-upgrade -y
+sudo apt install -y imx500-all python3-serial    # AI Camera firmware + models, and serial for the Pico
+sudo reboot
+rpicam-hello --list-cameras                      # should list the imx500
+git clone https://github.com/cmcuna/Facetracker_01.git   # private repo: needs a GitHub login/token on the Pi
+```
+
+`picamera2` comes with Raspberry Pi OS. Use the system Python (`python3`). If a `.venv` is ever needed, create it with
+`--system-site-packages` so it can still see `picamera2`. The first run of the pose model uploads it to the camera,
+which can take a minute or two (progress bar).
+
+## Steps to bring it up
+
+1. `save_snapshot.py`: open the photo, so you know the camera works and which way is up.
+2. Upload `pico_servo` to the Pico, wire the servos, plug the Pico into the Pi, run `servo_test.py`. Check pan goes
+   left/right, tilt up/down, nothing hits an end stop (adjust `PAN_MIN/MAX`, `TILT_MIN/MAX` in **both** files if so).
+3. `face_track.py` with `USE_SERVOS = False`: move your face left/right/up/down and watch x/y change (0.5 = centre).
+4. `USE_SERVOS = True`: tracking. Tune directions, then `GAIN`.
+
+The RIGOL scope (`MSO5204_Oscope`) can check the servo pulses on GP20/GP21: 50 Hz, 0.5–2.4 ms wide.
+
+## Ideas for later
+
+- Return to centre slowly after no face for a few seconds.
+- Track a chosen person when several are in view; show a live preview window with the face marked.
+- Audio on the Pi (the user mentioned vision **and audio**), e.g. turn toward a voice, or reuse the INMP441 / speaker work.
+
+## Related projects
+
+- `pico2-test` (`/Users/cmcuna/Documents/PlatformIO/Projects/pico2-test`): the Pico 2 + INMP441 mic and the planned
+  speaker / sound-cancelling work. Same board and PlatformIO settings as `pico_servo`.
+- `MSO5204_Oscope` (`/Users/cmcuna/Documents/Repos_GitHub/MSO5204_Oscope`): scope scripts.
+- All three are in the VS Code workspace `MSO5204_Oscope/MSO5204_Oscope.code-workspace`.

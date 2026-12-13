@@ -1,0 +1,10 @@
+# Photos and other output stay on the device
+Output/
+__pycache__/
+.DS_Store
+# PlatformIO build files for the Pico program
+pico_servo/.pio
+pico_servo/.vscode/.browse.c_cpp.db*
+pico_servo/.vscode/c_cpp_properties.json
+pico_servo/.vscode/launch.json
+pico_servo/.vscode/ipch
