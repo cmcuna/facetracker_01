@@ -1,0 +1,31 @@
+# Lessons learned: Facetracker_01
+
+What went wrong, what surprised us, and what to do next time. Newest at the bottom of each section.
+Each entry: **what happened → why → what to do.**
+
+## Carried over from the other projects (MSO5204_Oscope, pico2-test)
+
+- **Scripts that save files should save next to themselves, not in the current folder.** In the earlier projects,
+  `Output/` was relative to wherever the terminal was, so running a script from the wrong folder scattered files.
+  → The scripts here build their paths from the script's own location, so they can run from anywhere.
+- **Loose or floating wires cause strange, intermittent faults.** In `pico2-test`, a floating mic L/R pin gave zeros,
+  then a bad contact gave random glitches. → Check every ground and plug first when something acts odd, and keep
+  a shared ground between the Pico and anything it signals to (here: the servo supply).
+- **Don't flood a device with commands.** The RIGOL scope froze after rapid-fire queries. → The Pi sends at most one
+  angle line per camera frame, and the Pico only replies when asked (`?`).
+- **Some settings must match on both ends.** The serial speed (115200) and the angle limits are set in both the Pico
+  program and the Python scripts. → If you change one, change the other.
+- **Excel rounds data when it saves a CSV.** → Never save over raw data in Excel; use Save As .xlsx.
+
+## Design decisions (and why)
+
+- **Pico 2 drives the servos instead of the Pi (2026-12-12).** The Pi can pause (camera, other programs), and servo
+  pulses must be steady. The Pico makes the pulses and smooths every move (max 200°/s), so a late or jumpy command
+  from the Pi never jerks the camera. It also leaves the Pi free for audio later.
+- **Servos get their own 5 V supply.** A moving or stalled servo can pull ~0.5–1 A, enough to reset a Pico or a Pi.
+- **Pose model instead of a face model.** The AI Camera's stock models have no face-only detector; the pose model's
+  nose, eye and ear points give a face position, and it runs on the camera's own chip.
+
+## Problems hit and fixes
+
+_(none yet: add entries as we test on the hardware)_

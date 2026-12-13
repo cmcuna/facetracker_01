@@ -9,6 +9,32 @@ syntax check on the Mac, but they need the Pi 5 + AI Camera to run, so they're *
 first run, especially in `face_track.py`'s model output handling.
 **Next:** set up the Pi (below), then run the 4 steps in order.
 
+**GitHub:** private repo `https://github.com/cmcuna/Facetracker_01` (branch `main`). Push after each significant update.
+**Lessons learned:** `LESSONS_LEARNED.md` collects what went wrong or surprised us, and what to do next time. Add to it
+as the project goes.
+
+## What is being built
+
+A pan/tilt face tracker:
+- **Raspberry Pi 5** with a **Raspberry Pi AI Camera** (IMX500) does the vision: it finds a face in each frame and
+  works out how far it is from the centre.
+- A **Raspberry Pi Pico 2** receives target angles from the Pi over USB and drives **two hobby servos** (pan = left/right,
+  tilt = up/down) on a **pan/tilt bracket** with the camera on top, so the face stays centred.
+- Built in small steps, each with its own script: camera check → servo check → face position only → full tracking.
+- Later, possibly audio on the Pi (e.g. turn toward a voice), reusing ideas from `pico2-test`.
+
+**Hardware the user has (2026-12-12):** Pi 5 (set up, on the network), Raspberry Pi AI Camera, servos + pan/tilt
+bracket, and a Pico 2. Still to confirm: the servo model (sets `PULSE_MIN_US`/`PULSE_MAX_US`), the 5 V servo supply,
+and whether it's the same Pico as the mic project or a second one.
+
+## Progress log
+
+1. **2026-12-12:** Project created. User's choices: Pi 5 for vision (brains), Pico 2 for the servos (muscles: smooth
+   motion however busy the Pi is), and Mac + GitHub editing (edit on the Mac, push, `git pull` on the Pi). Wrote
+   `save_snapshot.py`, `servo_test.py`, `face_track.py`, the `pico_servo` PlatformIO project and these notes. The Pico
+   program compiles (RAM 1.9%, flash 1.3%); the Python scripts pass a syntax check but are **untested on the Pi**.
+   Added `pico_servo` as its own folder in the VS Code workspace (for the PlatformIO buttons). Pushed to GitHub.
+
 ## How the parts split the work
 
 ```
