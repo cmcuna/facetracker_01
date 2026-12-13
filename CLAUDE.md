@@ -43,9 +43,16 @@ and whether it's the same Pico as the mic project or a second one.
    program compiles (RAM 1.9%, flash 1.3%); the Python scripts pass a syntax check but are **untested on the Pi**.
    Added `pico_servo` as its own folder in the VS Code workspace (for the PlatformIO buttons). Pushed to GitHub.
 
+2. **2026-12-13:** Planned power and parts. Servo bench power: Arkare 5 V 3 A barrel adapter + DC-jack screw terminal
+   (the Apple 5 V 1 A cube is only for gentle tests; a 9 V battery is ruled out). Pi 5: official 27 W USB-C supply.
+   Everything plugs into an Anker 10 ft power strip (AC outlets). Battery pack (4×AA NiMH) is a follow-up after bench
+   debugging. Added `docs/wiring_diagram.svg`. **User reports all parts ordered; most arrive ~2026-12-18.**
+   ⏭️ **Resume here:** when parts arrive, unbox and check the AI Camera's cable/ribbon length, then Pi setup → step 1.
+
 ## Parts checklist (2026-12-13)
 
-**Have:** Pi 5 (set up), AI Camera, pan/tilt bracket + 2× MG90S, Pico 2. **Ordered:** Arkare 5 V 3 A adapter (with
+**Have:** Pi 5 (set up), AI Camera, pan/tilt bracket + 2× MG90S, Pico 2. **Ordered 2026-12-13 (all parts, arriving ~Dec 18):** official Pi 27 W USB-C supply, servo extension leads (12-pack),
+Anker 10 ft power strip, Pi 5 Active Cooler, Arkare 5 V 3 A adapter (with
 DC-jack screw terminal), AA NiMH cells + charger, 4×AA holders (battery follow-up).
 
 **Still needed / check you have:**
