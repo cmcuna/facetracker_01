@@ -30,6 +30,12 @@ Each entry: **what happened → why → what to do.**
   (4.8–6 V) and can't supply ~1.5 A bursts. The Apple 5 V 1 A adapter works for gentle testing; get 5 V ≥ 2 A for real use.
   → Always check a supply's **voltage** (must match the part) **and current** (must cover the peak), not just one.
 
+- **Missing microSD card, found at inventory (2026-12-14).** The project notes said the Pi 5 was "set up" (from a
+  multiple-choice answer at the start), so the microSD card was never on a parts list. At inventory it turned out
+  there was no card, so no operating system. → **Verify, don't assume:** before ordering, take a physical inventory
+  of every part (including "obvious" ones like storage, cables and power), and confirm a device is really working
+  (e.g. SSH into the Pi) before marking it "set up".
+
 ## Problems hit and fixes
 
 _(none yet: add entries as we test on the hardware)_
