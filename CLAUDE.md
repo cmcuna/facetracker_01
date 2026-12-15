@@ -23,7 +23,7 @@ A pan/tilt face tracker:
 - Built in small steps, each with its own script: camera check → servo check → face position only → full tracking.
 - Later, possibly audio on the Pi (e.g. turn toward a voice), reusing ideas from `pico2-test`.
 
-**Hardware the user has (2026-12-12):** Pi 5 (set up, on the network), Raspberry Pi AI Camera, servos + pan/tilt
+**Hardware the user has (2026-12-12):** Pi 5 (**not set up yet: no microSD card, found 2026-12-14**), Raspberry Pi AI Camera, servos + pan/tilt
 bracket, and a Pico 2. **Bracket: "Pan-Tilt Servo Bracket Kit for SG90 & MG90S Micro Servos" (×1), with two micro
 servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V, can pull ~0.7 A each when stalled. The Pico's
 `PULSE_MIN_US = 500` / `PULSE_MAX_US = 2400` suit both; if a servo buzzes at the ends, narrow them (e.g. 600–2300).
@@ -53,27 +53,35 @@ and whether it's the same Pico as the mic project or a second one.
    Next: Pi on the new supply (check `vcgencmd get_config usb_max_current_enable` = 1), measure the Arkare's screw
    terminal (+5.0–5.2 V, polarity) with no servos attached, then Pi setup and step 1 (`save_snapshot.py`).
 
-## Parts checklist (2026-12-13)
+## Inventory (taken 2026-12-14)
 
-**Have:** Pi 5 (set up), AI Camera, pan/tilt bracket + 2× MG90S, Pico 2. **Ordered 2026-12-13 (all parts, arriving ~Dec 18):** official Pi 27 W USB-C supply, servo extension leads (12-pack),
-Anker 10 ft power strip, Pi 5 Active Cooler, Arkare 5 V 3 A adapter (with
-DC-jack screw terminal), AA NiMH cells + charger, 4×AA holders (battery follow-up).
-
-**Still needed / check you have:**
-| Part | Why | Must? |
+| # | Part | Status |
 |---|---|---|
-| Longer camera ribbon (Pi 5 end = small 22-pin; ~300–500 mm) | the camera moves on the bracket; the short stock cable would tug | yes |
-| Micro-USB **data** cable (USB-A → micro-USB) | Pico 2 → Pi 5 (charge-only cables don't carry data) | yes |
-| Breadboard with power rails | splits 5 V / GND to both servos | yes |
-| Male–male jumper wires | servo plugs → breadboard and Pico | yes |
-| Pico 2 **with headers** (a second one) | so the mic project's Pico doesn't need re-flashing; headers to plug into the breadboard | recommended |
-| Capacitor 470–1000 µF, ≥ 10 V | across the +5 V and GND rails, smooths servo bursts | recommended |
-| M2 screws/standoffs (or zip ties) | mount the AI Camera on the tilt bracket | recommended |
-| Heavy base or clamp for the bracket | stops it tipping when the servos move | recommended |
-| Multimeter | check +5 V and polarity before plugging servos in | if not owned |
-| Official Pi 5 27 W USB-C supply | the Pi's own power (probably already in use) | if not owned |
-| Pi 5 Active Cooler | long runs; the AI Camera does the heavy work, so optional | optional |
-| Servo extension leads | only if the servo cables don't reach | optional |
+| 1 | Raspberry Pi 5 | ✅ have |
+| 2 | **microSD card (32–64 GB, A2) with Raspberry Pi OS** | ❌ **missing: needed before anything runs on the Pi** |
+| 3 | Official Pi 27 W USB-C supply | ✅ have (arrived 2026-12-14) |
+| 4 | Pi 5 Active Cooler | ✅ have |
+| 5 | Raspberry Pi AI Camera (IMX500) | ✅ have |
+| 6 | Camera ribbon that came with the camera | ✅ have |
+| 7 | Longer camera ribbon (~300–500 mm) | ✅ have |
+| 8 | Pico 2 for the servos | ✅ have (confirm: headers soldered? same Pico as the mic project?) |
+| 9 | Micro-USB data cable (Pico → Pi) | ✅ have |
+| 10 | Pan/tilt bracket kit | ✅ have |
+| 11 | 2× MG90S servos | ✅ have |
+| 12 | Servo extension leads (12-pack) | ✅ have |
+| 13 | Arkare 5 V 3 A adapter + screw-terminal tip | ✅ have (arrived 2026-12-14) |
+| 14 | Anker 10 ft power strip | ✅ have |
+| 15 | Breadboard with power rails | ✅ have |
+| 16 | Male–male jumper wires | ✅ have |
+| 17 | Capacitor 470–1000 µF, ≥ 10 V | ✅ have |
+| 18 | AA NiMH cells + charger, 4×AA holders | ✅ have (battery follow-up only) |
+| 19 | M2 screws/standoffs or zip ties | ✅ have |
+| 20 | Heavy base or clamp for the bracket | ✅ have |
+| 21 | Multimeter | ✅ have |
+| 22 | Small screwdrivers (Phillips #0/#00, ~2 mm flat) | ❓ not sure: check the bracket kit, or get a precision set |
+
+**Correction (2026-12-14):** earlier notes said the Pi 5 was "set up", but there's **no microSD card yet**, so the
+Pi has no operating system. First job: microSD + Raspberry Pi Imager on the Mac (see "Pi 5 setup").
 
 ## How the parts split the work
 
@@ -142,12 +150,19 @@ into a camera connector (CAM/DISP 0 or 1).
 
 ## Pi 5 setup (one time)
 
+**0. Make the microSD card (on the Mac):** install **Raspberry Pi Imager** (raspberrypi.com/software), insert the card
+(Mac SD slot or a USB card reader), choose **Raspberry Pi 5** → **Raspberry Pi OS (64-bit)** → the card. In the
+customisation settings set: hostname (e.g. `facetracker`), username + password, Wi-Fi, and **enable SSH**. Write,
+put the card in the Pi, power on (first boot takes a few minutes), then from the Mac: `ssh <user>@facetracker.local`.
+
+**1. Then on the Pi:**
+
 ```bash
 sudo apt update && sudo apt full-upgrade -y
 sudo apt install -y imx500-all python3-serial    # AI Camera firmware + models, and serial for the Pico
 sudo reboot
 rpicam-hello --list-cameras                      # should list the imx500
-git clone https://github.com/cmcuna/Facetracker_01.git   # private repo: needs a GitHub login/token on the Pi
+git clone https://github.com/cmcuna/facetracker_01.git   # private repo: needs a GitHub login/token on the Pi
 ```
 
 `picamera2` comes with Raspberry Pi OS. Use the system Python (`python3`). If a `.venv` is ever needed, create it with
