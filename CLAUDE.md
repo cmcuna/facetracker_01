@@ -49,6 +49,10 @@ and whether it's the same Pico as the mic project or a second one.
    debugging. Added `docs/wiring_diagram.svg`. **User reports all parts ordered; most arrive ~2026-12-18.**
    ⏭️ **Resume here:** when parts arrive, unbox and check the AI Camera's cable/ribbon length, then Pi setup → step 1.
 
+3. **2026-12-14:** **Arrived:** Arkare 5 V 3 A adapter (servo bench power) and the official Pi 27 W USB-C supply.
+   Next: Pi on the new supply (check `vcgencmd get_config usb_max_current_enable` = 1), measure the Arkare's screw
+   terminal (+5.0–5.2 V, polarity) with no servos attached, then Pi setup and step 1 (`save_snapshot.py`).
+
 ## Parts checklist (2026-12-13)
 
 **Have:** Pi 5 (set up), AI Camera, pan/tilt bracket + 2× MG90S, Pico 2. **Ordered 2026-12-13 (all parts, arriving ~Dec 18):** official Pi 27 W USB-C supply, servo extension leads (12-pack),
