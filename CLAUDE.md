@@ -23,7 +23,7 @@ A pan/tilt face tracker:
 - Built in small steps, each with its own script: camera check → servo check → face position only → full tracking.
 - Later, possibly audio on the Pi (e.g. turn toward a voice), reusing ideas from `pico2-test`.
 
-**Hardware the user has (2026-12-12):** Pi 5 (**not set up yet: no microSD card, found 2026-12-14**), Raspberry Pi AI Camera, servos + pan/tilt
+**Hardware the user has (2026-12-12):** Pi 5 (set up 2026-12-14: Raspberry Pi OS trixie, `facetracker.local`), Raspberry Pi AI Camera, servos + pan/tilt
 bracket, and a Pico 2. **Bracket: "Pan-Tilt Servo Bracket Kit for SG90 & MG90S Micro Servos" (×1), with two micro
 servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V, can pull ~0.7 A each when stalled. The Pico's
 `PULSE_MIN_US = 500` / `PULSE_MAX_US = 2400` suit both; if a servo buzzes at the ends, narrow them (e.g. 600–2300).
@@ -53,12 +53,20 @@ and whether it's the same Pico as the mic project or a second one.
    Next: Pi on the new supply (check `vcgencmd get_config usb_max_current_enable` = 1), measure the Arkare's screw
    terminal (+5.0–5.2 V, polarity) with no servos attached, then Pi setup and step 1 (`save_snapshot.py`).
 
+4. **2026-12-14:** Inventory taken: everything on hand except the **microSD card**, which was missing (the Pi had never
+   been set up). Card bought and written with Raspberry Pi Imager on the Mac. **Pi 5 now running:** Raspberry Pi OS
+   64-bit, **Debian 13 "trixie"**, hostname `facetracker` (192.168.1.202 on Wi-Fi), user `kuna`, login from the Mac with
+   `ssh kuna@facetracker.local`. SSH was off at first boot ("Enable SSH" not ticked in Imager); fixed by creating an
+   empty `ssh` file on the card's `bootfs` drive (`touch /Volumes/bootfs/ssh`). 27 W supply recognised
+   (`usb_max_current_enable=1`). Next: `apt full-upgrade`, `apt install imx500-all python3-serial git`, connect the
+   camera (power off), `rpicam-hello --list-cameras`.
+
 ## Inventory (taken 2026-12-14)
 
 | # | Part | Status |
 |---|---|---|
 | 1 | Raspberry Pi 5 | ✅ have |
-| 2 | **microSD card (32–64 GB, A2) with Raspberry Pi OS** | ❌ **missing: needed before anything runs on the Pi** |
+| 2 | microSD card with Raspberry Pi OS | ✅ have (bought and written 2026-12-14) |
 | 3 | Official Pi 27 W USB-C supply | ✅ have (arrived 2026-12-14) |
 | 4 | Pi 5 Active Cooler | ✅ have |
 | 5 | Raspberry Pi AI Camera (IMX500) | ✅ have |

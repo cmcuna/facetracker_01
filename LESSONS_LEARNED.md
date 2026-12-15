@@ -38,4 +38,7 @@ Each entry: **what happened → why → what to do.**
 
 ## Problems hit and fixes
 
-_(none yet: add entries as we test on the hardware)_
+- **SSH "Connection refused" on first boot (2026-12-14).** The Pi was on Wi-Fi (ping worked, `facetracker.local`
+  resolved) but port 22 stayed closed: "Enable SSH" sits on a separate tab in Imager and hadn't been ticked.
+  → Fix: unplug, put the card in the Mac, `touch /Volumes/bootfs/ssh`, eject, boot. This works on trixie. Next time,
+  check every tab in Imager's settings before writing.
