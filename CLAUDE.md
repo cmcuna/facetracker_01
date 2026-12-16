@@ -169,6 +169,16 @@ The ground is shared through the board (its GND connects the Pi, the adapter and
 2. On the Pi: `cd ~/facetracker_01 && git pull`, then run the script.
 3. Copy photos from the Pi to the Mac (run on the Mac): `rsync -av "kuna@facetracker.local:facetracker_01/Output/snapshots/" ~/Desktop/facetracker_snapshots/`
 
+**Workflow improvements:**
+- **Now (optional):** run `ssh kuna@facetracker.local` in **VS Code's built-in terminal** (Terminal → New Terminal), split
+  it, and rename the tabs **"Pi"** and **"Mac"**. Same as the Mac Terminal app, but next to the code. No workflow change.
+- **⏭️ When tuning starts (step 4): switch to VS Code "Remote - SSH"** (user's decision 2026-12-15). Install Microsoft's
+  **Remote - SSH** extension → green **><** button (bottom left) → **Connect to Host** → `kuna@facetracker.local` →
+  open `~/facetracker_01`. Edit `GAIN`, `DEADBAND`, `MAX_STEP` etc. and rerun immediately, with no push/pull.
+  **Rule:** edits are on the Pi's copy, so end every tuning session on the Pi with
+  `git add -A && git commit -m "tuning: ..." && git push`, then `git pull` on the Mac before editing there again.
+  Trade-offs: a separate VS Code window; a small VS Code Server on the Pi (~200–300 MB RAM, fine on a Pi 5).
+
 ## Pi 5 setup (one time)
 
 **0. Make the microSD card (on the Mac):** install **Raspberry Pi Imager** (raspberrypi.com/software), insert the card
