@@ -1,45 +1,46 @@
 #!/usr/bin/env python3
-# Step 2 (servo check): centre both servos, then sweep pan and tilt, through the Pico.
-# Run on the Pi 5 with the Pico (running pico_servo) plugged into a Pi USB port.
-# Saves nothing.
+# Step 2 (servo check): centre both servos, then sweep pan and tilt smoothly, through the PCA9685.
+# Run on the Pi 5 with the PCA9685 wired to the Pi's I2C pins and the 5 V adapter on its V+ terminal.
+# Servo settings (channels, limits, speed) are in servos.py. Saves nothing.
 
-import glob
 import time
-import serial
+import servos
 
 # ---- Settings ----
-PORT = ""             # "" = find the Pico automatically (/dev/ttyACM*)
-CENTER_PAN = 90
-CENTER_TILT = 90
 SWEEP = 30            # degrees each side of centre
+STEP_TIME = 0.033     # seconds between smooth steps (about 30 per second, like the camera)
 # ------------------
 
 
-def open_pico():
-    port = PORT or (sorted(glob.glob("/dev/ttyACM*")) or [None])[0]
-    if port is None:
-        raise RuntimeError("No Pico found (no /dev/ttyACM*). Is it plugged in and running pico_servo?")
-    print("Pico on", port)
-    ser = serial.Serial(port, 115200, timeout=1)
-    time.sleep(2)     # the Pico may restart when the port opens
-    return ser
-
-
-def move(ser, pan, tilt, wait):
-    ser.write(("%.1f %.1f\n" % (pan, tilt)).encode())
+def glide(pan, tilt, target_pan, target_tilt):
+    """Move smoothly to the target, printing where we are."""
+    while (round(pan, 1), round(tilt, 1)) != servos.limit(target_pan, target_tilt):
+        pan, tilt = servos.move_toward(pan, tilt, target_pan, target_tilt)
+        time.sleep(STEP_TIME)
     print("pan %5.1f  tilt %5.1f" % (pan, tilt))
-    time.sleep(wait)
+    time.sleep(1.0)
+    return pan, tilt
 
 
 try:
-    ser = open_pico()
-    move(ser, CENTER_PAN, CENTER_TILT, 1.5)
-    for pan in (CENTER_PAN - SWEEP, CENTER_PAN + SWEEP, CENTER_PAN):
-        move(ser, pan, CENTER_TILT, 1.5)
-    for tilt in (CENTER_TILT - SWEEP, CENTER_TILT + SWEEP, CENTER_TILT):
-        move(ser, CENTER_PAN, tilt, 1.5)
-    ser.write(b"?\n")
-    print("Pico says:", ser.readline().decode(errors="replace").strip())
-    ser.close()
-except Exception as e:
-    print("Error:", e)
+    servos.setup()
+    pan = tilt = servos.CENTER
+    servos.set_angle(servos.PAN_CHANNEL, pan)
+    servos.set_angle(servos.TILT_CHANNEL, tilt)
+    print("Centre: pan %.1f tilt %.1f" % (pan, tilt))
+    time.sleep(1.5)
+
+    print("Pan left and right:")
+    for target in (servos.CENTER - SWEEP, servos.CENTER + SWEEP, servos.CENTER):
+        pan, tilt = glide(pan, tilt, target, servos.CENTER)
+
+    print("Tilt up and down:")
+    for target in (servos.CENTER - SWEEP, servos.CENTER + SWEEP, servos.CENTER):
+        pan, tilt = glide(pan, tilt, servos.CENTER, target)
+
+    print("Done. Servos left at centre.")
+except OSError as e:
+    print("I2C error:", e)
+    print("Check: I2C enabled (sudo raspi-config), wiring SDA/SCL/3.3V/GND, and 'i2cdetect -y 1' shows 40.")
+except KeyboardInterrupt:
+    print("\nStopped.")

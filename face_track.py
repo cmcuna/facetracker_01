@@ -6,14 +6,12 @@
 #      body "keypoints" (nose, eyes, ears, shoulders...). The Pi just reads the results.
 #   2. The face position = the average of the visible nose/eye/ear points, as fractions of the frame
 #      (0.0 = left/top edge, 0.5 = centre, 1.0 = right/bottom edge).
-#   3. How far the face is from the centre (the "error") is turned into a small angle change,
-#      and the new pan/tilt angles are sent to the Pico, which moves the servos smoothly.
+#   3. How far the face is from the centre (the "error") is turned into a small angle change (the target),
+#      and the servos take one smooth step toward it per frame, through the PCA9685 (see servos.py).
 #
 # USE_SERVOS = False only prints the face position (good first test, servos don't move).
 # Run on the Pi 5. Saves nothing.
 
-import glob
-import time
 import numpy as np
 from picamera2 import Picamera2
 from picamera2.devices.imx500 import IMX500
@@ -23,7 +21,6 @@ from picamera2.devices.imx500.postprocess_highernet import postprocess_higherhrn
 USE_SERVOS = False        # False = just print where the face is
 MODEL = "/usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk"
 SCORE_MIN = 0.3           # ignore people/keypoints the model is less sure about
-PORT = ""                 # "" = find the Pico automatically (/dev/ttyACM*)
 
 H_FOV = 66.0              # AI Camera field of view, degrees (about 66 wide x 52 tall)
 V_FOV = 52.0
@@ -31,24 +28,11 @@ GAIN = 0.25               # how much of the error to correct per frame (bigger =
 DEADBAND = 0.03           # don't move if the face is this close to centre (3% of the frame)
 PAN_DIRECTION = -1        # flip to 1 if the camera turns AWAY from your face left/right
 TILT_DIRECTION = 1        # flip to -1 if it turns away up/down
-PAN_START, TILT_START = 90.0, 90.0
-PAN_MIN, PAN_MAX = 10.0, 170.0      # same limits as the Pico
-TILT_MIN, TILT_MAX = 30.0, 150.0
+# Servo channels, angle limits and top speed are in servos.py
 # ------------------
 
 INPUT_H, INPUT_W = 480, 640          # keypoints come back in this size
 FACE_POINTS = [0, 1, 2, 3, 4]        # COCO keypoints: nose, left eye, right eye, left ear, right ear
-
-
-def open_pico():
-    import serial
-    port = PORT or (sorted(glob.glob("/dev/ttyACM*")) or [None])[0]
-    if port is None:
-        raise RuntimeError("No Pico found (no /dev/ttyACM*). Is it plugged in and running pico_servo?")
-    print("Pico on", port)
-    ser = serial.Serial(port, 115200, timeout=1)
-    time.sleep(2)
-    return ser
 
 
 def find_face(imx500, metadata):
@@ -84,33 +68,39 @@ try:
     picam2.start(config)
     imx500.set_auto_aspect_ratio()
 
-    ser = open_pico() if USE_SERVOS else None
-    pan, tilt = PAN_START, TILT_START
-    if ser:
-        ser.write(("%.1f %.1f\n" % (pan, tilt)).encode())
+    if USE_SERVOS:
+        import servos
+        servos.setup()
+        servos.set_angle(servos.PAN_CHANNEL, 90.0)
+        servos.set_angle(servos.TILT_CHANNEL, 90.0)
+    pan = tilt = 90.0                            # where the servos are now
+    target_pan = target_tilt = 90.0              # where we want them
 
     print("Tracking. Press Ctrl+C to stop.")
     while True:
         metadata = picam2.capture_metadata()     # waits for the next frame's results
         face = find_face(imx500, metadata)
         if face is None:
-            print("no face", end="\r")
+            if USE_SERVOS:                       # finish the last move smoothly, then hold
+                pan, tilt = servos.move_toward(pan, tilt, target_pan, target_tilt)
+            print("no face" + " " * 60, end="\r")
             continue
 
         x, y, score = face
         error_x = x - 0.5                        # + = face is right of centre
         error_y = y - 0.5                        # + = face is below centre
         if abs(error_x) > DEADBAND:
-            pan += PAN_DIRECTION * error_x * H_FOV * GAIN
+            target_pan = pan + PAN_DIRECTION * error_x * H_FOV * GAIN
         if abs(error_y) > DEADBAND:
-            tilt += TILT_DIRECTION * error_y * V_FOV * GAIN
-        pan = min(max(pan, PAN_MIN), PAN_MAX)
-        tilt = min(max(tilt, TILT_MIN), TILT_MAX)
+            target_tilt = tilt + TILT_DIRECTION * error_y * V_FOV * GAIN
+
+        if USE_SERVOS:
+            pan, tilt = servos.move_toward(pan, tilt, target_pan, target_tilt)   # one smooth step
+        else:
+            pan, tilt = target_pan, target_tilt                                   # just show the numbers
 
         print("face x %.2f y %.2f (score %.2f)  ->  pan %5.1f tilt %5.1f   "
               % (x, y, score, pan, tilt), end="\r")
-        if ser:
-            ser.write(("%.1f %.1f\n" % (pan, tilt)).encode())
 
 except KeyboardInterrupt:
     print("\nStopped.")

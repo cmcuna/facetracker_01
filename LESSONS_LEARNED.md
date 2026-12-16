@@ -19,9 +19,14 @@ Each entry: **what happened → why → what to do.**
 
 ## Design decisions (and why)
 
-- **Pico 2 drives the servos instead of the Pi (2026-12-12).** The Pi can pause (camera, other programs), and servo
+- **(Superseded 2026-12-15, see below) Pico 2 drives the servos instead of the Pi (2026-12-12).** The Pi can pause (camera, other programs), and servo
   pulses must be steady. The Pico makes the pulses and smooths every move (max 200°/s), so a late or jumpy command
   from the Pi never jerks the camera. It also leaves the Pi free for audio later.
+- **Changed: PCA9685 instead of the Pico 2 for the servos (2026-12-15).** Simpler: one program instead of two, servos
+  plug straight into the board, and power goes into its V+ terminal. The Pico's smoothing advantage was smaller than
+  first thought, because the PCA9685 also holds pulses steady by itself; smoothing moved into `servos.py`.
+  → Before adding a second microcontroller, check whether a dedicated chip/board (like the PCA9685) already does the job.
+  Keep shared settings in one file (`servos.py`) so they can't drift apart.
 - **Servos get their own 5 V supply.** A moving or stalled servo can pull ~0.5–1 A, enough to reset a Pico or a Pi.
 - **Pose model instead of a face model.** The AI Camera's stock models have no face-only detector; the pose model's
   nose, eye and ear points give a face position, and it runs on the camera's own chip.
