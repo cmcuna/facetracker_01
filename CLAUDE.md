@@ -61,6 +61,14 @@ and whether it's the same Pico as the mic project or a second one.
    (`usb_max_current_enable=1`). Next: `apt full-upgrade`, `apt install imx500-all python3-serial git`, connect the
    camera (power off), `rpicam-hello --list-cameras`.
 
+5. **2026-12-15:** `apt full-upgrade`, `apt install imx500-all python3-serial git` done. AI Camera connected (short
+   ribbon, CAM/DISP 0): `rpicam-hello --list-cameras` → `0 : imx500 [4056x3040 10-bit RGGB]`, modes 2028×1520 @ 30 fps and
+   4056×3040 @ 10 fps. Repo cloned on the Pi (`git clone https://github.com/cmcuna/facetracker_01.git`, personal access
+   token, `credential.helper store`) into `~/facetracker_01`. Step 1 `save_snapshot.py` run: user reports everything
+   working. Photos come to the Mac with `rsync -av "kuna@facetracker.local:facetracker_01/Output/snapshots/"
+   ~/Desktop/facetracker_snapshots/` (copies only new ones). **Next: step 2, servos** (Arkare check → upload
+   `pico_servo` → wire → `servo_test.py`).
+
 ## Inventory (taken 2026-12-14)
 
 | # | Part | Status |
