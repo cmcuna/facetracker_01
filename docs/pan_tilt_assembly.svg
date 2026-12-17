@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="680" fill="#ffffff"/>
+  <text x="500" y="30" text-anchor="middle" font-size="22" font-weight="bold">Pan/tilt assembly: what it should look like (both servos at 90°)</text>
+  <text x="500" y="52" text-anchor="middle" font-size="13" fill="#555">Simplified drawing, not to scale. Your kit's pieces may look a little different; the 90° rule at the bottom is what matters.</text>
+
+  <!-- panel frames -->
+  <rect x="10" y="65" width="320" height="455" fill="none" stroke="#ccc" rx="8"/>
+  <rect x="340" y="65" width="320" height="455" fill="none" stroke="#ccc" rx="8"/>
+  <rect x="670" y="65" width="320" height="455" fill="none" stroke="#ccc" rx="8"/>
+  <text x="170" y="88" text-anchor="middle" font-size="15" font-weight="bold">FRONT (camera looking at you)</text>
+  <text x="500" y="88" text-anchor="middle" font-size="15" font-weight="bold">SIDE (camera faces right →)</text>
+  <text x="830" y="88" text-anchor="middle" font-size="15" font-weight="bold">TOP (looking down)</text>
+
+  <!-- ===== FRONT ===== -->
+  <rect x="75" y="480" width="180" height="16" fill="#888"/>
+  <text x="165" y="512" text-anchor="middle" font-size="11" fill="#555">base plate (screw/tape to the table)</text>
+  <rect x="122" y="405" width="86" height="7" fill="#2b4c7e"/>
+  <rect x="135" y="395" width="60" height="85" fill="#2b4c7e"/>
+  <text x="165" y="440" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">PAN</text>
+  <text x="165" y="455" text-anchor="middle" font-size="10" fill="#fff">ch 0</text>
+  <rect x="160" y="385" width="10" height="10" fill="#ccc"/>
+  <rect x="130" y="378" width="70" height="7" fill="#fff" stroke="#333"/>
+  <rect x="100" y="366" width="130" height="12" fill="#444"/>
+  <rect x="100" y="270" width="12" height="108" fill="#444"/>
+  <rect x="218" y="270" width="12" height="108" fill="#444"/>
+  <rect x="150" y="282" width="68" height="36" fill="#2b4c7e"/>
+  <text x="184" y="299" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">TILT</text>
+  <text x="184" y="312" text-anchor="middle" font-size="10" fill="#fff">ch 1</text>
+  <rect x="218" y="296" width="14" height="8" fill="#ccc"/>
+  <rect x="86" y="200" width="10" height="110" fill="#888"/>
+  <rect x="239" y="200" width="10" height="110" fill="#888"/>
+  <rect x="232" y="272" width="7" height="56" fill="#fff" stroke="#333"/>
+  <circle cx="91" cy="300" r="5" fill="#ccc" stroke="#333"/>
+  <rect x="86" y="190" width="163" height="12" fill="#888"/>
+  <rect x="127" y="110" width="80" height="80" fill="#1e7a3e"/>
+  <rect x="147" y="130" width="40" height="40" fill="#222"/>
+  <circle cx="167" cy="150" r="12" fill="#111" stroke="#666" stroke-width="2"/>
+  <text x="167" y="105" text-anchor="middle" font-size="11">AI Camera</text>
+  <path d="M118,396 A48,10 0 0 0 212,396" fill="none" stroke="#c0392b" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="290" y="380" text-anchor="middle" font-size="11" fill="#c0392b">pan:</text>
+  <text x="290" y="394" text-anchor="middle" font-size="11" fill="#c0392b">left/right</text>
+  <text x="290" y="245" text-anchor="middle" font-size="11" fill="#c0392b">tilt horn</text>
+  <text x="290" y="259" text-anchor="middle" font-size="11" fill="#c0392b">(on the side)</text>
+  <line x1="275" y1="263" x2="242" y2="285" stroke="#c0392b" stroke-width="1"/>
+  <text x="45" y="440" font-size="11" fill="#333">pan horn</text>
+  <line x1="70" y1="430" x2="128" y2="384" stroke="#333" stroke-width="1"/>
+
+  <!-- ===== SIDE ===== -->
+  <rect x="405" y="480" width="180" height="16" fill="#888"/>
+  <rect x="452" y="405" width="86" height="7" fill="#2b4c7e"/>
+  <rect x="465" y="395" width="60" height="85" fill="#2b4c7e"/>
+  <text x="495" y="445" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">PAN</text>
+  <rect x="460" y="378" width="70" height="7" fill="#fff" stroke="#333"/>
+  <rect x="455" y="366" width="80" height="12" fill="#444"/>
+  <rect x="470" y="270" width="50" height="96" fill="#444"/>
+  <rect x="485" y="196" width="20" height="110" fill="#888"/>
+  <circle cx="495" cy="300" r="18" fill="#fff" stroke="#333"/>
+  <circle cx="495" cy="300" r="4" fill="#999"/>
+  <text x="560" y="335" font-size="11" fill="#333">tilt pivot</text>
+  <line x1="558" y1="331" x2="513" y2="306" stroke="#333" stroke-width="1"/>
+  <rect x="470" y="190" width="60" height="12" fill="#888"/>
+  <rect x="518" y="110" width="8" height="80" fill="#1e7a3e"/>
+  <rect x="526" y="132" width="16" height="36" fill="#222"/>
+  <path d="M542,150 L615,150" stroke="#333" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="625" y="170" text-anchor="middle" font-size="11">looks this way</text>
+  <path d="M568,100 Q606,150 568,200" fill="none" stroke="#c0392b" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="625" y="222" text-anchor="middle" font-size="11" fill="#c0392b">tilt:</text>
+  <text x="625" y="236" text-anchor="middle" font-size="11" fill="#c0392b">up/down</text>
+  <path d="M518,175 C455,180 420,240 425,320 C428,380 400,430 395,470" fill="none" stroke="#c9a227" stroke-width="6"/>
+  <text x="372" y="230" font-size="11" fill="#8a6d00">ribbon</text>
+  <text x="372" y="244" font-size="11" fill="#8a6d00">to Pi,</text>
+  <text x="372" y="258" font-size="11" fill="#8a6d00">leave slack</text>
+
+  <!-- ===== TOP ===== -->
+  <circle cx="830" cy="330" r="55" fill="#eee" stroke="#888"/>
+  <path d="M702,307 A130,130 0 0 1 958,307" fill="none" stroke="#888" stroke-width="2" stroke-dasharray="6,5"/>
+  <line x1="830" y1="330" x2="830" y2="190" stroke="#1e7a3e" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="830" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e7a3e">90° = straight ahead</text>
+  <text x="830" y="175" text-anchor="middle" font-size="11" fill="#1e7a3e">(towards your face)</text>
+  <line x1="830" y1="330" x2="765" y2="217" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="830" y1="330" x2="895" y2="217" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="745" y="210" text-anchor="middle" font-size="11" fill="#c0392b">60°</text>
+  <text x="915" y="210" text-anchor="middle" font-size="11" fill="#c0392b">120°</text>
+  <text x="700" y="328" text-anchor="middle" font-size="11" fill="#555">10°</text>
+  <text x="960" y="328" text-anchor="middle" font-size="11" fill="#555">170°</text>
+  <rect x="795" y="310" width="70" height="40" fill="#777"/>
+  <rect x="815" y="295" width="30" height="15" fill="#222"/>
+  <text x="830" y="335" text-anchor="middle" font-size="10" fill="#fff">camera</text>
+  <text x="830" y="410" text-anchor="middle" font-size="11" fill="#333">red dashes: where servo_test.py swings (±30°)</text>
+  <text x="830" y="426" text-anchor="middle" font-size="11" fill="#333">grey dashes: software limits (PAN_MIN/MAX)</text>
+  <text x="830" y="442" text-anchor="middle" font-size="11" fill="#333">tilt works the same way: 90° = level,</text>
+  <text x="830" y="458" text-anchor="middle" font-size="11" fill="#333">limits 30°–150° (TILT_MIN/MAX)</text>
+
+  <!-- ===== NOTES ===== -->
+  <rect x="10" y="532" width="980" height="138" fill="#fdf6e3" stroke="#e0c97f" rx="8"/>
+  <text x="25" y="555" font-size="14" font-weight="bold">How to put it together</text>
+  <text x="25" y="577" font-size="13">1. Arkare plugged in, run <tspan font-family="Menlo, monospace">python3 servos.py</tspan> → both servos go to 90° and hold. Then unplug the Arkare.</text>
+  <text x="25" y="598" font-size="13">2. <tspan font-weight="bold">Pan servo</tspan>: shaft points UP, in the base. Fit its horn so the bracket (and later the camera) faces straight ahead.</text>
+  <text x="25" y="619" font-size="13">3. <tspan font-weight="bold">Tilt servo</tspan>: shaft points SIDEWAYS, in the lower bracket. Fit its horn so the camera platform is level.</text>
+  <text x="25" y="640" font-size="13">4. Turn the shafts as little as possible while fitting; if a horn's teeth land slightly off, pick the closest tooth. Then the small horn screws.</text>
+  <text x="25" y="661" font-size="13">5. Camera on the top plate facing forward; ribbon cable with slack so it can swing. Then re-run <tspan font-family="Menlo, monospace">python3 servo_test.py</tspan>.</text>
+</svg>

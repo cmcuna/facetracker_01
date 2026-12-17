@@ -151,7 +151,7 @@ lower `GAIN`; if it's slow, raise it (or raise `MAX_STEP` in `servos.py`).
 
 ## Wiring (PCA9685)
 
-**Picture:** `docs/wiring_diagram.svg` (opens in a browser or VS Code).
+**Pictures:** `docs/wiring_diagram.svg` (wiring) and `docs/pan_tilt_assembly.svg` (how the bracket, servos and camera fit together at 90°). Both open in a browser or VS Code.
 
 **Pi 5 → PCA9685 logic side** (the 6-pin header on the board's short edge; **female–female** jumpers):
 | PCA9685 pin | Pi 5 pin |
