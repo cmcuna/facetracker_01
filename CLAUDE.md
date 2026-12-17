@@ -2,11 +2,12 @@
 
 Goal: the camera finds a face and two servos turn it so the face stays in the middle of the picture.
 
-## Current status (2026-12-15)
+## Current status (2026-12-16)
 
-**Step 1 (camera) works on the Pi.** **Servos now go through a PCA9685 board** (user's decision 2026-12-15, replacing the
-Pico 2 plan). `servos.py` / `servo_test.py` / `face_track.py` were rewritten for it and tested on the Mac with a fake I2C
-bus, but are **untested on the hardware**. **Next:** step 2 (enable I2C, wire the PCA9685, `servo_test.py`).
+**Step 1 (camera) works on the Pi.** **Step 2 (servos via PCA9685) works on the hardware:** `i2cdetect -y 1` shows the
+board at 40, and `servo_test.py` moved both servos (horns/bracket not fitted yet). **Next:** centre the servos
+(`python3 servos.py`), fit the horns pointing straight ahead, assemble the pan/tilt bracket with the camera, re-run
+`servo_test.py` to check directions and end stops, then step 3.
 
 **GitHub:** private repo `https://github.com/cmcuna/facetracker_01` (branch `main`). Push after each significant update.
 **Lessons learned:** `LESSONS_LEARNED.md` collects what went wrong or surprised us, and what to do next time. Add to it
@@ -71,6 +72,11 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    (shared settings + tiny PCA9685 driver over `smbus`), rewrote `servo_test.py`, switched `face_track.py`; simulated
    on the Mac with a fake I2C bus (sweep OK, 50 Hz prescale 121, centre = 296 ticks). `pico_servo/` kept as the
    unused alternative. **Next: step 2** (enable I2C, `i2cdetect -y 1` → 40, wire, `servo_test.py`).
+7. **2026-12-16:** **Step 2 works on the hardware.** Installed `i2c-tools python3-smbus`, enabled I2C, wired Pi pins
+   1/3/5/6 to the PCA9685 with female–female jumpers. `i2cdetect -y 1` showed **40** (the board) and **70** (the
+   PCA9685's "All Call" address, normal, unused). Arkare 5 V on the V+ terminal, pan on channel 0, tilt on channel 1:
+   `servo_test.py` moved both servos (bare, no horns or bracket yet). **Next:** `python3 servos.py` to centre at 90°,
+   fit horns straight ahead, assemble the bracket + camera, re-run `servo_test.py` for directions/end stops.
 
 ## Inventory (taken 2026-12-14)
 

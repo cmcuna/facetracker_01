@@ -47,3 +47,10 @@ Each entry: **what happened → why → what to do.**
   resolved) but port 22 stayed closed: "Enable SSH" sits on a separate tab in Imager and hadn't been ticked.
   → Fix: unplug, put the card in the Mac, `touch /Volumes/bootfs/ssh`, eject, boot. This works on trixie. Next time,
   check every tab in Imager's settings before writing.
+
+## Things that looked odd but were fine
+
+- **`i2cdetect -y 1` shows both 40 and 70 (2026-12-16).** 40 is the PCA9685. 70 is the same board's "All Call" address
+  (lets one command reach several boards). Every PCA9685 answers there; it's not a second device and needs no action.
+- **Test servos with no horns first (2026-12-16).** A bare servo can't hit anything, so the first `servo_test.py` run is
+  risk-free. Then centre them (`python3 servos.py`) and fit the horns pointing straight ahead, so 90° really is "middle".
