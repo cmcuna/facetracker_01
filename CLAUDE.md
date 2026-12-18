@@ -77,6 +77,10 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    PCA9685's "All Call" address, normal, unused). Arkare 5 V on the V+ terminal, pan on channel 0, tilt on channel 1:
    `servo_test.py` moved both servos (bare, no horns or bracket yet). **Next:** `python3 servos.py` to centre at 90°,
    fit horns straight ahead, assemble the bracket + camera, re-run `servo_test.py` for directions/end stops.
+8. **2026-12-17:** Assembled the pan/tilt bracket (Adafruit-style mini pan-tilt kit; photo guide
+   https://learn.adafruit.com/mini-pan-tilt-kit-assembly). The kit's SG90 horns didn't fit the MG90S shafts, so we used the
+   MG90S's own horns, trimmed to fit. Both horns on. Redrew `docs/pan_tilt_assembly.svg` to match the kit (pan servo
+   upside down, tilt servo on the camera plate). **Next:** check 90° = straight/level, `servo_test.py`, mount camera.
 
 ## Inventory (taken 2026-12-14)
 

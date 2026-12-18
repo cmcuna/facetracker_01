@@ -54,3 +54,8 @@ Each entry: **what happened → why → what to do.**
   (lets one command reach several boards). Every PCA9685 answers there; it's not a second device and needs no action.
 - **Test servos with no horns first (2026-12-16).** A bare servo can't hit anything, so the first `servo_test.py` run is
   risk-free. Then centre them (`python3 servos.py`) and fit the horns pointing straight ahead, so 90° really is "middle".
+- **"SG90 & MG90S compatible" bracket kits still need fitting work (2026-12-17).** The kit's horns are SG90-sized and
+  didn't fit the MG90S shafts (micro servos have no standard spline). Fix: use the MG90S's own horns, trimmed a little at
+  a time to fit the kit's recesses (superglue the edge if loose; spare horns are cheap). The kit is the Adafruit-style
+  mini pan-tilt: pan servo **upside down** (shaft into the horn in the base), tilt servo **on the camera plate**. Photo
+  guide: https://learn.adafruit.com/mini-pan-tilt-kit-assembly
