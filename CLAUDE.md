@@ -202,6 +202,7 @@ put the card in the Pi, power on (first boot takes a few minutes), then from the
 sudo apt update && sudo apt full-upgrade -y
 sudo apt install -y imx500-all git              # AI Camera firmware + models (python3-serial was for the old Pico plan)
 sudo apt install -y i2c-tools python3-smbus      # for the PCA9685
+sudo apt install -y python3-opencv python3-munkres  # needed by the pose model post-processing (face_track.py)
 sudo raspi-config nonint do_i2c 0                # turn I2C on (0 = enable)
 sudo reboot
 rpicam-hello --list-cameras                      # should list the imx500

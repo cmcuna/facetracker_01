@@ -59,3 +59,5 @@ Each entry: **what happened → why → what to do.**
   a time to fit the kit's recesses (superglue the edge if loose; spare horns are cheap). The kit is the Adafruit-style
   mini pan-tilt: pan servo **upside down** (shaft into the horn in the base), tilt servo **on the camera plate**. Photo
   guide: https://learn.adafruit.com/mini-pan-tilt-kit-assembly
+- **`face_track.py` failed with `No module named 'cv2'` (2026-12-18).** `imx500-all` doesn't install what picamera2's
+  pose post-processing imports. Fix: `sudo apt install -y python3-opencv python3-munkres` (now in the Pi setup list).
