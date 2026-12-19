@@ -106,6 +106,8 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    web server + OpenCV JPEG). `face_track.py` now uses `capture_request()` so it gets the picture with the results.
 13. **2026-12-19:** First tuning (user's choice, all at once): `GAIN` 0.1 → 0.15, `DEADBAND` 0.03 → 0.05,
    `MAX_STEP` 6 → 8 (in `servos.py`, also speeds up `servo_test.py`). If it now overshoots/wobbles, lower `GAIN` first.
+   **Result: "works very good". User's decision: keep these settings for now.** The user also likes the live view at
+   http://facetracker.local:8000; it stays on (`SHOW_VIEW = True`) until they decide to remove it.
 
 ## Inventory (taken 2026-12-14)
 
