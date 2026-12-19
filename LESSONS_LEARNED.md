@@ -61,3 +61,9 @@ Each entry: **what happened → why → what to do.**
   guide: https://learn.adafruit.com/mini-pan-tilt-kit-assembly
 - **`face_track.py` failed with `No module named 'cv2'` (2026-12-18).** `imx500-all` doesn't install what picamera2's
   pose post-processing imports. Fix: `sudo apt install -y python3-opencv python3-munkres` (now in the Pi setup list).
+- **Servo plugs swapped (2026-12-19).** In the bracket the two servo cables look identical; pan commands tilted the
+  camera. Test one axis at a time (`TRACK_PAN` / `TRACK_TILT` in `face_track.py`) so a swap is obvious, and label the
+  cables (tape: "PAN ch0", "TILT ch1").
+- **Camera aim matters before tuning (2026-12-19).** At 90/90 the low camera pointed at the chest, the face was cut off at
+  the top edge, detections were rough and tracking overshot to the ceiling. `save_pose_check.py` showed the maths was
+  fine. Frame head + shoulders mid-picture at 90/90 first.

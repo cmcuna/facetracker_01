@@ -21,7 +21,7 @@ import servos                       # settings + PCA9685 driver (only talks to t
 # ---- Settings ----
 USE_SERVOS = True         # False = just print where the face is
 TRACK_PAN = True          # follow left/right (turn off to test one axis at a time)
-TRACK_TILT = False        # follow up/down (off for the first test: pan only)
+TRACK_TILT = True         # follow up/down (turn off to test one axis at a time)
 MODEL = "/usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk"
 SCORE_MIN = 0.3           # ignore people/keypoints the model is less sure about
 

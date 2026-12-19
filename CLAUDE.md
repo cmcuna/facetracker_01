@@ -96,6 +96,9 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    were rough, tracking overshot and lost the face at the ceiling. Changes: camera to be raised / user sits back so
    head + shoulders are mid-frame at 90/90; `face_track.py` got `TRACK_PAN` / `TRACK_TILT` switches (test one axis at a
    time, pan first) and `GAIN` 0.25 → 0.1.
+   Pan-only test: the camera tilted instead, so the **servo plugs were swapped** on the PCA9685; user swapped them (base
+   servo → ch 0, camera-plate servo → ch 1). Then **pan tracked correctly** (`PAN_DIRECTION = -1` is right). Turned
+   `TRACK_TILT` on for the tilt test.
 
 ## Inventory (taken 2026-12-14)
 
