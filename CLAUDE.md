@@ -89,7 +89,7 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    head is in view. **Next:** re-run step 3 checks, then step 4 (`USE_SERVOS = True`).
 10. **2026-12-19:** Step 4 first try: from centre the head ran **far right, then all the way up (ceiling)**. Suspect the
    face position, not just the directions: step 3 read y 0.05 (top of frame) with the user in front. Added
-   `save_pose_check.py` (3 photos with the model's keypoints drawn + printed, to `Output/pose_check/`) and set
+   `save_pose_check.py` (one photo per run, no prompts, with the model's keypoints drawn + printed, saved to `Output/snapshots/` so the usual rsync gets it) and set
    `USE_SERVOS = False` again until the position is confirmed. **Next:** run it, look at the photos.
 
 ## Inventory (taken 2026-12-14)

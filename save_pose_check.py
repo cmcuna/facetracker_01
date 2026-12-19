@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Debug check: is the face position right?
-# Takes 3 photos (you sit centred, lean to YOUR left, stand up a little), draws the model's keypoints on
-# each one and prints the face x/y. Open the photos: the big circle should be on your face.
-# Servos are NOT used. Run on the Pi 5. Saves to Output/pose_check/ next to this script.
+# Like save_snapshot.py, but draws what the model found on the photo and prints the face x/y.
+# One photo per run, no questions. The big red circle should be on your face.
+# Servos are NOT used. Run on the Pi 5. Saves to Output/snapshots/ (same folder as save_snapshot.py).
 #
 #   small dots  = all 17 body points the model found (nose, eyes, ears, shoulders...)
 #   numbers     = keypoint number (0 nose, 1-2 eyes, 3-4 ears, 5-6 shoulders)
@@ -19,8 +19,7 @@ from picamera2.devices.imx500.postprocess_highernet import postprocess_higherhrn
 # ---- Settings ----
 MODEL = "/usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk"
 SCORE_MIN = 0.3
-OUTPUT_FOLDER = "Output/pose_check"
-POSES = ["sit centred, looking at the camera", "lean to YOUR left", "stand up a little (face higher)"]
+OUTPUT_FOLDER = "Output/snapshots"
 # ------------------
 
 INPUT_H, INPUT_W = 480, 640
@@ -41,31 +40,30 @@ try:
     picam2.start(config)
     imx500.set_auto_aspect_ratio()
 
-    for number, pose in enumerate(POSES, start=1):
-        input("\nPose %d: %s. Press Enter when ready..." % (number, pose))
-
-        # Try a few frames until the model reports a person
-        for attempt in range(30):
-            request = picam2.capture_request()
-            image = request.make_array("main")          # 480 x 640 picture the keypoints refer to
-            metadata = request.get_metadata()
-            request.release()
-            outputs = imx500.get_outputs(metadata=metadata, add_batch=True)
-            if outputs is None:
-                continue
-            keypoints, scores, boxes = postprocess_higherhrnet(outputs=outputs,
-                                                               img_size=(INPUT_H, INPUT_W),
-                                                               img_w_pad=(0, 0), img_h_pad=(0, 0),
-                                                               detection_threshold=SCORE_MIN,
-                                                               network_postprocess=True)
-            if scores is not None and len(scores) > 0:
-                break
-        else:
-            print("No person found in 30 frames. Is your face and shoulders in view, and the room lit?")
+    # Try a few frames until the model reports a person
+    scores = None
+    for attempt in range(30):
+        request = picam2.capture_request()
+        image = request.make_array("main")          # 480 x 640 picture the keypoints refer to
+        metadata = request.get_metadata()
+        request.release()
+        outputs = imx500.get_outputs(metadata=metadata, add_batch=True)
+        if outputs is None:
             continue
+        keypoints, scores, boxes = postprocess_higherhrnet(outputs=outputs,
+                                                           img_size=(INPUT_H, INPUT_W),
+                                                           img_w_pad=(0, 0), img_h_pad=(0, 0),
+                                                           detection_threshold=SCORE_MIN,
+                                                           network_postprocess=True)
+        if scores is not None and len(scores) > 0:
+            break
 
-        picture = cv2.cvtColor(image, cv2.COLOR_RGBA2BGR)
-        h, w = picture.shape[:2]
+    picture = cv2.cvtColor(image, cv2.COLOR_RGBA2BGR)
+    h, w = picture.shape[:2]
+
+    if scores is None or len(scores) == 0:
+        print("No person found in 30 frames (photo saved anyway). Head and shoulders in view? Room lit?")
+    else:
         people = np.reshape(np.stack(keypoints, axis=0), (len(scores), 17, 3))
         best = int(np.argmax(scores))
         person = people[best]
@@ -86,11 +84,11 @@ try:
         else:
             print("Face points not sure enough (all below %.1f)" % SCORE_MIN)
 
-        cv2.line(picture, (w // 2, 0), (w // 2, h), (255, 255, 255), 1)     # centre cross
-        cv2.line(picture, (0, h // 2), (w, h // 2), (255, 255, 255), 1)
-        filename = os.path.join(folder, "pose_%s_%d.jpg" % (stamp, number))
-        cv2.imwrite(filename, picture)
-        print("Saved file:", filename)
+    cv2.line(picture, (w // 2, 0), (w // 2, h), (255, 255, 255), 1)     # centre cross
+    cv2.line(picture, (0, h // 2), (w, h // 2), (255, 255, 255), 1)
+    filename = os.path.join(folder, "pose_check_%s.jpg" % stamp)
+    cv2.imwrite(filename, picture)
+    print("Saved file:", filename)
 
     picam2.stop()
 except KeyboardInterrupt:
