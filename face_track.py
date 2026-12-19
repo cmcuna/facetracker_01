@@ -22,6 +22,7 @@ import servos                       # settings + PCA9685 driver (only talks to t
 USE_SERVOS = True         # False = just print where the face is
 TRACK_PAN = True          # follow left/right (turn off to test one axis at a time)
 TRACK_TILT = True         # follow up/down (turn off to test one axis at a time)
+SHOW_VIEW = True          # live view: camera picture at http://facetracker.local:8000 (debug only)
 MODEL = "/usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk"
 SCORE_MIN = 0.3           # ignore people/keypoints the model is less sure about
 
@@ -71,6 +72,10 @@ try:
     picam2.start(config)
     imx500.set_auto_aspect_ratio()
 
+    if SHOW_VIEW:                                # live view
+        import live_view                         # live view
+        live_view.start()                        # live view
+
     if USE_SERVOS:
         servos.setup()
         servos.set_angle(servos.PAN_CHANNEL, 90.0)
@@ -80,8 +85,13 @@ try:
 
     print("Tracking. Press Ctrl+C to stop.")
     while True:
-        metadata = picam2.capture_metadata()     # waits for the next frame's results
+        request = picam2.capture_request()       # waits for the next frame (picture + model results)
+        metadata = request.get_metadata()
+        picture = request.make_array("main") if SHOW_VIEW else None   # live view
+        request.release()
         face = find_face(imx500, metadata)
+        if SHOW_VIEW:                            # live view
+            live_view.show(picture, face, pan, tilt)   # live view
         if face is None:
             if USE_SERVOS:                       # finish the last move smoothly, then hold
                 pan, tilt = servos.move_toward(pan, tilt, target_pan, target_tilt)

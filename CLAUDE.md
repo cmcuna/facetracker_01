@@ -101,6 +101,9 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
 11. **2026-12-19:** ✅ **Face tracking works on both axes** (`TILT_DIRECTION = 1` is right). User: "pretty smooth".
    Settings at this point: `GAIN 0.1`, `DEADBAND 0.03`, `MAX_STEP 6`, `PAN_DIRECTION -1`, `TILT_DIRECTION 1`.
    **Next:** tuning (settle / step / speed checks), and switch to VS Code Remote-SSH for it.
+12. **2026-12-19:** Added `live_view.py` (user wanted to see what the camera sees; debug only, to be removed from the final
+   code): `SHOW_VIEW = True` in `face_track.py` streams the picture as MJPEG to http://facetracker.local:8000 (stdlib
+   web server + OpenCV JPEG). `face_track.py` now uses `capture_request()` so it gets the picture with the results.
 
 ## Inventory (taken 2026-12-14)
 
@@ -166,7 +169,9 @@ The servos then move toward the target by at most `MAX_STEP` (6°) per frame.
 | `save_snapshot.py` | Pi 5 | **Step 1:** camera check, takes one photo | `Output/snapshots/snapshot_<date_time>.jpg` |
 | `servos.py` | Pi 5 | Shared helper: **all servo settings** (channels, pulse range, angle limits, `MAX_STEP`) and the PCA9685 driver. `python3 servos.py` alone centres both servos | nothing |
 | `servo_test.py` | Pi 5 | **Step 2:** centres the servos, sweeps pan then tilt ±30° smoothly | nothing |
-| `face_track.py` | Pi 5 | **Step 3** (`USE_SERVOS = False`): prints the face position. **Step 4** (`True`): tracks with the servos | nothing |
+| `face_track.py` | Pi 5 | **Step 3** (`USE_SERVOS = False`): prints the face position. **Step 4** (`True`): tracks with the servos. `TRACK_PAN`/`TRACK_TILT` test one axis at a time | nothing |
+| `save_pose_check.py` | Pi 5 | Debug: one photo with the model's keypoints + face circle drawn, prints the numbers. Servos not used | `Output/snapshots/pose_check_<date_time>.jpg` |
+| `live_view.py` | Pi 5 | **Debug only, remove from the final code:** with `SHOW_VIEW = True` in `face_track.py`, shows the camera picture (face circle, centre cross, pan/tilt) live at **http://facetracker.local:8000** in the Mac's browser. To remove: delete this file and the lines marked `# live view` in `face_track.py` | nothing |
 | `pico_servo/` | (Pico 2) | **Not used** since 2026-12-15: the earlier Pico design, kept as an alternative | – |
 
 Settings are at the top of each file; servo settings only in `servos.py`. Scripts save relative to their own folder.
