@@ -19,7 +19,7 @@ from picamera2.devices.imx500.postprocess_highernet import postprocess_higherhrn
 import servos                       # settings + PCA9685 driver (only talks to the board if USE_SERVOS)
 
 # ---- Settings ----
-USE_SERVOS = False        # False = just print where the face is
+USE_SERVOS = True         # False = just print where the face is
 MODEL = "/usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk"
 SCORE_MIN = 0.3           # ignore people/keypoints the model is less sure about
 
