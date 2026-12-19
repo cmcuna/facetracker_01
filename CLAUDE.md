@@ -91,6 +91,11 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    face position, not just the directions: step 3 read y 0.05 (top of frame) with the user in front. Added
    `save_pose_check.py` (one photo per run, no prompts, with the model's keypoints drawn + printed, saved to `Output/snapshots/` so the usual rsync gets it) and set
    `USE_SERVOS = False` again until the position is confirmed. **Next:** run it, look at the photos.
+   Result: the keypoints and red circle land on the face, so **the position maths is right**. The real cause: at 90/90
+   the camera points at the user's chest (camera low and close), so the face sat cut off at the top edge, detections
+   were rough, tracking overshot and lost the face at the ceiling. Changes: camera to be raised / user sits back so
+   head + shoulders are mid-frame at 90/90; `face_track.py` got `TRACK_PAN` / `TRACK_TILT` switches (test one axis at a
+   time, pan first) and `GAIN` 0.25 → 0.1.
 
 ## Inventory (taken 2026-12-14)
 

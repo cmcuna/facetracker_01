@@ -19,13 +19,15 @@ from picamera2.devices.imx500.postprocess_highernet import postprocess_higherhrn
 import servos                       # settings + PCA9685 driver (only talks to the board if USE_SERVOS)
 
 # ---- Settings ----
-USE_SERVOS = False        # False = just print where the face is
+USE_SERVOS = True         # False = just print where the face is
+TRACK_PAN = True          # follow left/right (turn off to test one axis at a time)
+TRACK_TILT = False        # follow up/down (off for the first test: pan only)
 MODEL = "/usr/share/imx500-models/imx500_network_higherhrnet_coco.rpk"
 SCORE_MIN = 0.3           # ignore people/keypoints the model is less sure about
 
 H_FOV = 66.0              # AI Camera field of view, degrees (about 66 wide x 52 tall)
 V_FOV = 52.0
-GAIN = 0.25               # how much of the error to correct per frame (bigger = faster, but may wobble)
+GAIN = 0.1                # how much of the error to correct per frame (bigger = faster, but may wobble)
 DEADBAND = 0.03           # don't move if the face is this close to centre (3% of the frame)
 PAN_DIRECTION = -1        # flip to 1 if the camera turns AWAY from your face left/right
 TILT_DIRECTION = 1        # flip to -1 if it turns away up/down
@@ -89,9 +91,9 @@ try:
         x, y, score = face
         error_x = x - 0.5                        # + = face is right of centre
         error_y = y - 0.5                        # + = face is below centre
-        if abs(error_x) > DEADBAND:
+        if TRACK_PAN and abs(error_x) > DEADBAND:
             target_pan = pan + PAN_DIRECTION * error_x * H_FOV * GAIN
-        if abs(error_y) > DEADBAND:
+        if TRACK_TILT and abs(error_y) > DEADBAND:
             target_tilt = tilt + TILT_DIRECTION * error_y * V_FOV * GAIN
 
         if USE_SERVOS:
