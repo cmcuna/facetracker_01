@@ -81,6 +81,12 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    https://learn.adafruit.com/mini-pan-tilt-kit-assembly). The kit's SG90 horns didn't fit the MG90S shafts, so we used the
    MG90S's own horns, trimmed to fit. Both horns on. Redrew `docs/pan_tilt_assembly.svg` to match the kit (pan servo
    upside down, tilt servo on the camera plate). **Next:** check 90° = straight/level, `servo_test.py`, mount camera.
+9. **2026-12-18:** 90° check and `servo_test.py` passed with the bracket built. Camera mounted on the plate, ribbon routed
+   below/behind; snapshot OK. Step 3: `face_track.py` needed `python3-opencv python3-munkres`; then it ran and **x grows
+   when the user moves to their left** (image not mirrored). Fixed a print-only-mode bug: with the servos off the
+   pan/tilt numbers added up every frame and ran away (pan 798, tilt −2372); now it shows the first aim from 90/90,
+   clamped to the limits. Person score reads low (~0.07): normal, it's averaged over all 17 body points and only the
+   head is in view. **Next:** re-run step 3 checks, then step 4 (`USE_SERVOS = True`).
 
 ## Inventory (taken 2026-12-14)
 

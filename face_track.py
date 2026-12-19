@@ -16,6 +16,7 @@ import numpy as np
 from picamera2 import Picamera2
 from picamera2.devices.imx500 import IMX500
 from picamera2.devices.imx500.postprocess_highernet import postprocess_higherhrnet
+import servos                       # settings + PCA9685 driver (only talks to the board if USE_SERVOS)
 
 # ---- Settings ----
 USE_SERVOS = False        # False = just print where the face is
@@ -69,7 +70,6 @@ try:
     imx500.set_auto_aspect_ratio()
 
     if USE_SERVOS:
-        import servos
         servos.setup()
         servos.set_angle(servos.PAN_CHANNEL, 90.0)
         servos.set_angle(servos.TILT_CHANNEL, 90.0)
@@ -97,10 +97,13 @@ try:
         if USE_SERVOS:
             pan, tilt = servos.move_toward(pan, tilt, target_pan, target_tilt)   # one smooth step
         else:
-            pan, tilt = target_pan, target_tilt                                   # just show the numbers
+            # Servos off: the camera can't move, so don't add up corrections frame after frame
+            # (that ran away to pan 798). Show where the FIRST move from 90/90 would aim instead.
+            target_pan, target_tilt = servos.limit(target_pan, target_tilt)
+            pan, tilt = 90.0, 90.0
 
-        print("face x %.2f y %.2f (score %.2f)  ->  pan %5.1f tilt %5.1f   "
-              % (x, y, score, pan, tilt), end="\r")
+        print("face x %.2f y %.2f (score %.2f)  ->  aim pan %5.1f tilt %5.1f   "
+              % (x, y, score, target_pan, target_tilt), end="\r")
 
 except KeyboardInterrupt:
     print("\nStopped.")
