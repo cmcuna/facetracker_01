@@ -28,8 +28,8 @@ SCORE_MIN = 0.3           # ignore people/keypoints the model is less sure about
 
 H_FOV = 66.0              # AI Camera field of view, degrees (about 66 wide x 52 tall)
 V_FOV = 52.0
-GAIN = 0.1                # how much of the error to correct per frame (bigger = faster, but may wobble)
-DEADBAND = 0.03           # don't move if the face is this close to centre (3% of the frame)
+GAIN = 0.15               # how much of the error to correct per frame (bigger = faster, but may wobble)
+DEADBAND = 0.05           # don't move if the face is this close to centre (5% of the frame)
 PAN_DIRECTION = -1        # flip to 1 if the camera turns AWAY from your face left/right
 TILT_DIRECTION = 1        # flip to -1 if it turns away up/down
 # Servo channels, angle limits and top speed are in servos.py

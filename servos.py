@@ -24,7 +24,7 @@ PAN_MIN, PAN_MAX = 10.0, 170.0      # safe angle limits, keep away from the end 
 TILT_MIN, TILT_MAX = 30.0, 150.0
 CENTER = 90.0
 
-MAX_STEP = 6.0            # most degrees a servo moves per move_toward() call (6 at 30 calls/s = 180 deg/s)
+MAX_STEP = 8.0            # most degrees a servo moves per move_toward() call (8 at 30 calls/s = 240 deg/s)
 # ------------------
 
 FREQUENCY = 50            # servo pulses per second
