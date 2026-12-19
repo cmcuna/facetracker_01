@@ -2,12 +2,11 @@
 
 Goal: the camera finds a face and two servos turn it so the face stays in the middle of the picture.
 
-## Current status (2026-12-16)
+## Current status (2026-12-19)
 
-**Step 1 (camera) works on the Pi.** **Step 2 (servos via PCA9685) works on the hardware:** `i2cdetect -y 1` shows the
-board at 40, and `servo_test.py` moved both servos (horns/bracket not fitted yet). **Next:** centre the servos
-(`python3 servos.py`), fit the horns pointing straight ahead, assemble the pan/tilt bracket with the camera, re-run
-`servo_test.py` to check directions and end stops, then step 3.
+**✅ Face tracking works (steps 1–4).** Camera, PCA9685 + servos, bracket and `face_track.py` all run on the Pi; the
+camera follows a face smoothly on pan and tilt. **Next:** tuning (`GAIN`, `DEADBAND`, `MAX_STEP`) with simple checks,
+ideally over VS Code Remote-SSH. Then ideas for later (start on boot, battery config).
 
 **GitHub:** private repo `https://github.com/cmcuna/facetracker_01` (branch `main`). Push after each significant update.
 **Lessons learned:** `LESSONS_LEARNED.md` collects what went wrong or surprised us, and what to do next time. Add to it
@@ -99,6 +98,9 @@ servos: **both MG90S** (metal gears; confirmed 2026-12-12).** MG90S: ~4.8–6 V,
    Pan-only test: the camera tilted instead, so the **servo plugs were swapped** on the PCA9685; user swapped them (base
    servo → ch 0, camera-plate servo → ch 1). Then **pan tracked correctly** (`PAN_DIRECTION = -1` is right). Turned
    `TRACK_TILT` on for the tilt test.
+11. **2026-12-19:** ✅ **Face tracking works on both axes** (`TILT_DIRECTION = 1` is right). User: "pretty smooth".
+   Settings at this point: `GAIN 0.1`, `DEADBAND 0.03`, `MAX_STEP 6`, `PAN_DIRECTION -1`, `TILT_DIRECTION 1`.
+   **Next:** tuning (settle / step / speed checks), and switch to VS Code Remote-SSH for it.
 
 ## Inventory (taken 2026-12-14)
 
